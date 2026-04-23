@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <main role="main" class="container" style="padding-top: 80px">
+      <div class="starter-template" style="text-align: center;">
+        <h1 class="mb-4">Confirm Answers</h1>
+        <p class="lead">Please double check answers.</p>
+        <br>
+        <div>
+            <table class="table table-bordered">
+            <thead>
+                <tr>
+                <th scope="col">Question Number</th>
+                <th scope="col">Answer</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(9) %}
+                    <tr>
+                    <th scope="row">{{ i + 1 }}</th>
+                    <td>{{ answers[i] | upper }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            </table>
+        </div>
+        <div>
+        <form action="/submitted" method="POST">
+                <button class="btn btn-primary" type="submit">Submit Survey</button>
+            </form>
+        </div>
+      </div>
+      </div>
+
+    </main>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    {% set answers = ['N/A', 'a', 'c', 'a', 'a', 'b', 'a', 'a', 'a'] %}
+    <main role="main" class="container" style="padding-top: 80px">
+      <div class="starter-template" style="text-align: center;">
+        <h1 style="mb-4">Survey History</h1>
+        <br>
+        <h4 style="mb-4">Survey Count: {{ survey_count }}</h2>
+        <br>
+        <div>
+            <table class="table table-bordered">
+            <thead>
+                <tr>
+                  <th scope="col">Survey Number</th>
+                  {% for i in range (1, 10) %}
+                      <th scope="col">Question {{ i }}</th>
+                  {% endfor %}
+                    <th scope="col">Score</th>
+                    <th></th>
+                </tr>
+                {% set ns = namespace(score=0) %}
+                {% for row in history %}
+                <tr>
+                  {% set pairs = row.items() %}
+                  {% for key, value in pairs %}
+                  <td>
+                    {{ value | upper }}
+                    {% if loop.index0 > 0  and loop.index0 <= 8 %}
+                        {% if (value | lower) == (answers[loop.index0] | lower) %}
+                        {% set ns.score = ns.score + 1 %}
+                        {% endif %}
+                    {% endif %}
+                  </td>
+                  {% endfor %}
+                  <td>{{ ns.score }}</td>
+                    <td>
+                    <form action="/delete" method="POST">
+                      <button class="btn btn-primary" type="submit" name="delete" value="{{ id[loop.index0] }}">Delete Survey</button>
+                    </form>
+                  </td>
+                </tr>
+                {% endfor %}
+            </thead>
+        </table>
+        </div>
+        </div>
+      </div>
+
+    </main>
+
+{% endblock %}

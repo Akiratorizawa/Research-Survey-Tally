@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <main role="main" class="container vh-100 d-flex align-items-center justify-content-center">
+
+      <div class="starter-template" style="transform: translateY(-21vh)">
+        <h1>Spell It!</h1>
+        <p class="lead">A spelling bee trainer for CS50x.</p>
+        <br>
+        <div>
+        <form action="/game" method="GET">
+                <select class="form-select" name="difficulty" aria-label="Default select example">
+                    <option disabled selected>Choose your difficulty</option>
+                    {% for difficulty in difficulties %}
+                    <option name="{{ difficulty }}" value="{{ difficulty }}" type="text">{{ difficulty }}</option>
+                    {% endfor %}
+                </select>
+                <br>
+                <br>
+                <button class="btn btn-primary" style="transform: translateX(10vh)" type="submit">Start Game</button>
+            </form>
+        </div>
+      </div>
+
+    </main>
+    <script>
+      
+    </script>
+{% endblock %}
+
+

@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <main role="main" class="container vh-100 d-flex align-items-center justify-content-center">
+        <div>
+            <form action="/question" name="answers" method="POST">
+                <div class="d-grid gap-2">
+                    <div name="question">
+                        <h1>{{ question["question_number"] }}. {{ question["question"]}}</h1>
+                        <br><br>
+                    </div>
+                    <button class="btn btn-primary btn-lg" name="answers" type="submit" value="a">a. {{ question["option_a"]}}</button>
+                    <br>
+                    <button class="btn btn-primary btn-lg" name="answers" type="submit" value="b">b. {{ question["option_b"]}}</button>
+                    <br>
+                    <button class="btn btn-primary btn-lg" name="answers" type="submit" value="c">c. {{ question["option_c"]}}</button>
+                    <br>
+                    <button class="btn btn-primary btn-lg" name="answers" type="submit" value="d">d. {{ question["option_d"]}}</button>
+                </div>
+            </form>
+        </div>
+    </main>
+{% endblock %}

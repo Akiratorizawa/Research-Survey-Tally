@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <main role="main" class="container vh-100 d-flex align-items-center justify-content-center">
+
+      <div class="starter-template" style="transform: translateY(-15vh)">
+        <h1>Incorrect! ❌ </h1>
+        <p>
+            <h2>Score: {{ score }}</h2>
+        </p>
+        <p>
+        <h2>Word: {{ correctWord["word"] }}</h2>
+        </p>
+        <p>
+            <h2>Definition: {{ correctWord["definition"] }}</h2>
+        </p>
+        <p>
+            <h2>Next word in 3 seconds...</h2>
+        </p>
+        <form id="redirect" action="/game" method="POST"></form>
+      </div>
+
+    </main>
+    <script>
+        const delay = 3000;
+        
+        // ChatGPT and StackOverflow AND a bit of Googling helped with my syntax here
+        setTimeout(() => {
+            document.getElementById("redirect").submit();
+        }, delay);
+    </script>
+{% endblock %}
+

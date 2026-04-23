@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <main role="main" class="container vh-100 align-items-center justify-content-center">
+
+      <div class="text-center" style="transform: translateY(12vh)">
+        <h2>Type the word!</h2>
+        <h3>{{ difficulty }}</h3>
+        <h4 id="game-word"></h4>
+        <br>
+        <p id="answerCheck">
+          
+        </p>
+        <p>
+          <button class="btn btn-primary" id="togglePronounce" type="button">
+            Pronunciation
+          </button>
+          <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+            Definition
+          </button>
+        </p>
+        <div class="collapse" id="collapseExample">
+          <div class="card card-body" id="wordDefinition">
+            {{ word["definition"] }}
+          </div>
+        </div>
+        <div>
+          <form action="/check" method="POST">
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="basic-addon1">Word</span>
+              <input autocomplete="off" autofocus type="text" class="form-control form-control-lg" placeholder="Type the word you hear" name="answer" aria-label="Username" aria-describedby="basic-addon1">
+            </div>
+            <br>
+            <div class="text-center">
+              <button class="btn btn-primary" type="submit" id="submitWord">Submit Word</button>
+            </div>
+          </form>
+      </div>
+    </main>
+    <script>
+          document.getElementById('togglePronounce').addEventListener('click', function() {
+            const speech = window.speechSynthesis;
+            const pronounce = new SpeechSynthesisUtterance('{{ word["word"] }}');
+            speech.speak(pronounce);
+          });
+    </script>
+{% endblock %}

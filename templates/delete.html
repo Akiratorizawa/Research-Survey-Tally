@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <main role="main" class="container" style="padding-top: 80px">
+      <div class="starter-template" style="text-align: center;">
+        <h1 style="mb-4">Delete Survey</h1>
+        <p>
+          <h3>Are you sure you want to delete this survey? This is irreversible!</h3>
+        </p>
+        <br>
+        <div>
+            <table class="table table-bordered">
+            <thead>
+                <tr>
+                  <th scope="col">Survey Number</th>
+                  {% for i in range (1, 10) %}
+                      <th scope="col">Question {{ i }}</th>
+                  {% endfor %}
+                </tr>
+                <tr>
+                    {% for element in delete %}
+                        {% for key, value in element.items() %}
+                        <td>
+                            {{ value | upper }}
+                        </td>
+                        {% endfor %}
+                    {% endfor %}
+                </tr>
+        </table>
+        <br>
+        <br>
+        <form action="/deleted" method="POST">
+          <button class="btn btn-primary" type="submit" name="delete" value="{{ id }}">Delete Survey</button>
+        </form>
+        </div>
+        </div>
+      </div>
+
+    </main>
+
+{% endblock %}
